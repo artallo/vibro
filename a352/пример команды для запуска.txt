@@ -1,0 +1,13 @@
+Из корня репозитория vibro-analysis в PowerShell:
+
+python .\a352\main.py --sensor a352 --port COM11 --odr 250 --packets-per-session 8 --min-recommended-sessions 32 --a352-stream-baud 230400
+
+Скрипт поддерживает A352 и ADXL355. С текущим config.toml без --sensor
+выбирается ADXL355. Для A352 режим 200 Гц аппаратный, режим 250 Гц
+получается фильтрацией и децимацией потока 500 Гц. Ключ --a352-stream-baud
+временно задаёт скорость UART во время записи.
+
+Другие режимы описаны в Vibro_vault/A352/Запуск A352.md.
+
+Пример построения спектрограммы, добавляем --spectrogram в конце, как в основном режиме так и в --replay
+python .\a352\main.py --replay ".\a352\results\20261201_210305_ODR200_run01_raw.npz" --spectrogram
